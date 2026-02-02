@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine? 💘</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffcccc, #ffb3b3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            border: 8px solid #ff99cc;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.5s ease;
+        }
+        
+        .cat-emoji {
+            font-size: 8rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite alternate;
+            filter: drop-shadow(0 5px 10px rgba(255, 105, 180, 0.3));
+        }
+        
+        .main-text {
+            color: #ff4d6d;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+        
+        .secondary-text {
+            color: #ff6699;
+            font-size: 1.8rem;
+            margin-top: 15px;
+            min-height: 60px;
+            transition: all 0.5s ease;
+            font-weight: 600;
+        }
+        
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 20px 50px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            min-width: 200px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .yes-btn {
+            background: linear-gradient(145deg, #ff4d6d, #ff8fa3);
+            color: white;
+            order: 1;
+        }
+        
+        .no-btn {
+            background: linear-gradient(145deg, #cccccc, #999999);
+            color: white;
+            position: relative;
+            order: 2;
+            transition: left 0.3s, top 0.3s;
+        }
+        
+        /* Success Screen */
+        .success-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff4d6d, #ff8fa3, #ffccd5);
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1s ease;
+            padding: 20px;
+        }
+        
+        .love-text {
+            font-size: 5rem;
+            color: white;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        .message {
+            font-size: 2.5rem;
+            color: white;
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 40px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff4d6d;
+            z-index: 1;
+            animation: float 6s infinite linear;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        /* Fireworks Canvas */
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        
+        /* Animations */
+        @keyframes bounce {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-text {
+                font-size: 2.5rem;
+            }
+            
+            .secondary-text {
+                font-size: 1.5rem;
+            }
+            
+            .cat-emoji {
+                font-size: 6rem;
+            }
+            
+            .btn {
+                padding: 18px 40px;
+                font-size: 1.8rem;
+                min-width: 170px;
+            }
+            
+            .love-text {
+                font-size: 3.5rem;
+            }
+            
+            .message {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-text {
+                font-size: 2rem;
+            }
+            
+            .secondary-text {
+                font-size: 1.3rem;
+            }
+            
+            .cat-emoji {
+                font-size: 5rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 16px 30px;
+                font-size: 1.6rem;
+            }
+            
+            .love-text {
+                font-size: 2.8rem;
+            }
+            
+            .message {
+                font-size: 1.6rem;
+            }
+            
+            .hero {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks"></canvas>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <div class="hero">
+            <div class="cat-emoji" id="catEmoji">😻</div>
+            <h1 class="main-text">Will you be my Valentine? 💕</h1>
+            <p class="secondary-text" id="secondaryText">My heart is waiting for your answer...</p>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" id="yesBtn">
+                    <i class="fas fa-heart"></i> YES 💖
+                </button>
+                <button class="btn no-btn" id="noBtn">
+                    <i class="fas fa-times-circle"></i> NO 😢
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+        <h2 class="love-text">I LOVE YOU ❤️</h2>
+        <p class="message">You've made me the happiest person in the world! <br> Let's make beautiful memories together forever. 💘</p>
+        <div class="cat-emoji">😽💕🐱</div>
+    </div>
+    
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const catEmoji = document.getElementById('catEmoji');
+            const secondaryText = document.getElementById('secondaryText');
+            const successScreen = document.getElementById('successScreen');
+            const bgMusic = document.getElementById('bgMusic');
+            const fireworksCanvas = document.getElementById('fireworks');
+            const ctx = fireworksCanvas.getContext('2d');
+            
+            // Set canvas size
+            fireworksCanvas.width = window.innerWidth;
+            fireworksCanvas.height = window.innerHeight;
+            
+            // Cat emojis for different states
+            const catEmojis = ["😻", "😽", "🙀", "😿", "😾", "🐱", "🐈", "🐈‍⬛", "😺", "😸", "😹", "😼", "😾"];
+            
+            // Begging messages for NO button
+            const beggingMessages = [
+                "Please don't say no 😭",
+                "My heart will break 💔",
+                "Think again, my love 🥺",
+                "I'll be very sad 😿",
+                "Come on... say yes 💞",
+                "Pretty please with sugar on top? 🍬",
+                "I'll give you infinite cuddles! 🐱",
+                "You're breaking my little cat heart 💘",
+                "I made you cookies! 🍪",
+                "I'll be your purr-fect Valentine! 😽"
+            ];
+            
+            // Floating hearts array
+            let hearts = [];
+            
+            // Fireworks particles array
+            let particles = [];
+            
+            // Initialize floating hearts
+            function initHearts() {
+                hearts = [];
+                for (let i = 0; i < 30; i++) {
+                    hearts.push({
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        size: Math.random() * 20 + 10,
+                        speed: Math.random() * 2 + 1,
+                        opacity: Math.random() * 0.5 + 0.5,
+                        char: ['❤️', '💖', '💗', '💓', '💞', '💕', '💘'][Math.floor(Math.random() * 7)]
+                    });
+                }
+            }
+            
+            // Draw floating hearts
+            function drawHearts() {
+                hearts.forEach(heart => {
+                    // Create heart element if it doesn't exist
+                    if (!heart.element) {
+                        heart.element = document.createElement('div');
+                        heart.element.className = 'heart';
+                        heart.element.innerHTML = heart.char;
+                        heart.element.style.fontSize = `${heart.size}px`;
+                        document.body.appendChild(heart.element);
+                    }
+                    
+                    // Update position
+                    heart.y -= heart.speed;
+                    heart.x += Math.sin(heart.y * 0.01) * 2;
+                    
+                    // Reset if heart goes off screen
+                    if (heart.y < -50) {
+                        heart.y = window.innerHeight + 50;
+                        heart.x = Math.random() * window.innerWidth;
+                    }
+                    
+                    // Apply position
+                    heart.element.style.left = `${heart.x}px`;
+                    heart.element.style.top = `${heart.y}px`;
+                    heart.element.style.opacity = heart.opacity;
+                });
+                
+                requestAnimationFrame(drawHearts);
+            }
+            
+            // Fireworks functions
+            function createFirework(x, y) {
+                const colors = ['#ff4d6d', '#ff8fa3', '#ffccd5', '#ffffff', '#ff99cc'];
+                const particleCount = 100;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: x,
+                        y: y,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        radius: Math.random() * 2 + 1,
+                        speed: Math.random() * 5 + 2,
+                        angle: Math.random() * Math.PI * 2,
+                        friction: 0.95,
+                        gravity: 0.2,
+                        alpha: 1,
+                        decay: Math.random() * 0.015 + 0.005
+                    });
+                }
+            }
+            
+            function updateFireworks() {
+                ctx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+                
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    
+                    p.speed *= p.friction;
+                    p.x += Math.cos(p.angle) * p.speed;
+                    p.y += Math.sin(p.angle) * p.speed + p.gravity;
+                    p.alpha -= p.decay;
+                    
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                }
+                
+                // Occasionally create new fireworks
+                if (Math.random() < 0.05 && particles.length < 500) {
+                    createFirework(
+                        Math.random() * fireworksCanvas.width,
+                        Math.random() * fireworksCanvas.height * 0.5
+                    );
+                }
+                
+                requestAnimationFrame(updateFireworks);
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                fireworksCanvas.width = window.innerWidth;
+                fireworksCanvas.height = window.innerHeight;
+            });
+            
+            // NO Button behavior - moves away when trying to click
+            let clickCount = 0;
+            noBtn.addEventListener('mouseover', moveNoButton);
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+            
+            function moveNoButton() {
+                // Update click count and change message
+                clickCount++;
+                const randomMessage = beggingMessages[Math.floor(Math.random() * beggingMessages.length)];
+                secondaryText.textContent = randomMessage;
+                
+                // Change cat emoji
+                const randomEmoji = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+                catEmoji.textContent = randomEmoji;
+                
+                // Move button to random position
+                const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+                
+                const randomX = Math.max(20, Math.min(maxX, Math.random() * maxX));
+                const randomY = Math.max(20, Math.min(maxY, Math.random() * maxY));
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                noBtn.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                
+                // Change button text temporarily
+                const originalHTML = noBtn.innerHTML;
+                noBtn.innerHTML = '<i class="fas fa-running"></i> You can\'t catch me! 🏃‍♂️';
+                noBtn.style.background = 'linear-gradient(145deg, #ff6666, #ff3333)';
+                
+                setTimeout(() => {
+                    noBtn.innerHTML = originalHTML;
+                    noBtn.style.background = 'linear-gradient(145deg, #cccccc, #999999)';
+                }, 800);
+                
+                // Make button harder to click over time
+                if (clickCount > 5) {
+                    noBtn.style.fontSize = '1.5rem';
+                    noBtn.style.padding = '15px 30px';
+                }
+            }
+            
+            // YES Button behavior - shows success screen
+            yesBtn.addEventListener('click', function() {
+                // Show success screen
+                successScreen.style.display = 'flex';
+                
+                // Start background music
+                bgMusic.volume = 0.3;
+                bgMusic.play().catch(e => console.log("Autoplay prevented:", e));
+                
+                // Initialize and start animations
+                initHearts();
+                drawHearts();
+                updateFireworks();
+                
+                // Create initial fireworks burst
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            Math.random() * fireworksCanvas.width,
+                            Math.random() * fireworksCanvas.height * 0.5
+                        );
+                    }, i * 200);
+                }
+                
+                // Add more hearts over time
+                setInterval(() => {
+                    hearts.push({
+                        x: Math.random() * window.innerWidth,
+                        y: window.innerHeight + 50,
+                        size: Math.random() * 20 + 10,
+                        speed: Math.random() * 2 + 1,
+                        opacity: Math.random() * 0.5 + 0.5,
+                        char: ['❤️', '💖', '💗', '💓', '💞', '💕', '💘'][Math.floor(Math.random() * 7)]
+                    });
+                }, 300);
+            });
+            
+            // Initialize some floating hearts in the background
+            initHearts();
+            drawHearts();
+            
+            // Add initial cat animation
+            let emojiIndex = 0;
+            setInterval(() => {
+                if (!successScreen.style.display || successScreen.style.display === 'none') {
+                    emojiIndex = (emojiIndex + 1) % 3;
+                    const emojis = ["😻", "😽", "🐱"];
+                    catEmoji.textContent = emojis[emojiIndex];
+                }
+            }, 2000);
+            
+            // Prevent context menu on buttons
+            yesBtn.addEventListener('contextmenu', e => e.preventDefault());
+            noBtn.addEventListener('contextmenu', e => e.preventDefault());
+        });
+    </script>
+</body>
+</html>
